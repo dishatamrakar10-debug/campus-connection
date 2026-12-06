@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Connection • LNCT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+ <!-- LOGIN SCREEN -->
+  <div id="auth-screen" class="auth-wrapper">
+    <div class="auth-split">
+      <!-- Left Interactive Hero Panel -->
+      <div class="auth-hero">
+        <div class="hero-badge">● Live Campus Network</div>
+        <h2>Your entire <span>LNCT campus</span> in one place.</h2>
+        <p>Connect directly with 3rd & 4th year seniors, register for upcoming hackathons, and access RGPV Mid-Sem & End-Sem papers.</p>
+        
+        <div class="hero-cards">
+          <div class="mini-card">
+            <span class="mini-icon">💬</span>
+            <div>
+              <strong>Junior-Senior Chat</strong>
+              <div class="mini-sub">Direct mentorship & placement tips</div>
+            </div>
+          </div>
+          <div class="mini-card">
+            <span class="mini-icon">📚</span>
+            <div>
+              <strong>Mid-Sem & End-Sem PYQs</strong>
+              <div class="mini-sub">Branch-wise notes & papers</div>
+            </div>
+          </div>
+          <div class="mini-card">
+            <span class="mini-icon">🚀</span>
+            <div>
+              <strong>Campus Events</strong>
+              <div class="mini-sub">1-click hackathon & workshop RSVP</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Login Card -->
+      <div class="auth-card">
+        <div class="brand-badge">LNCT Bhopal</div>
+        <h1>Campus Connection</h1>
+        <p class="muted">Sign in to access your student dashboard.</p>
+
+        <form id="login-form">
+          <label>Full Name</label>
+          <input type="text" id="login-name" placeholder="e.g. Devanshi Mandloi" required />
+
+          <div class="row-2">
+            <div>
+              <label>Year</label>
+              <select id="login-year">
+                <option>1st Year</option>
+                <option selected>2nd Year</option>
+                <option>3rd Year</option>
+                <option>4th Year</option>
+              </select>
+            </div>
+            <div>
+              <label>Branch</label>
+              <select id="login-branch">
+                <option>CSE</option>
+                <option>IT</option>
+                <option>ECE</option>
+                <option>ME</option>
+                <option>CE</option>
+              </select>
+            </div>
+          </div>
+
+          <label>Password</label>
+          <div class="pass-row">
+            <input type="password" id="login-pass" placeholder="Enter or generate password" required />
+            <button type="button" id="gen-pass-btn" class="btn-outline">⚡ Generate</button>
+          </div>
+
+          <button type="submit" class="btn-primary full-width">Enter Campus →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <!-- MAIN APP -->
+  <div id="app-screen" class="app-layout hidden">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="logo">Campus Connection</div>
+        <span class="college-pill">LNCT</span>
+      </div>
+      <nav class="nav-links">
+        <button class="nav-btn active" data-tab="community">Community</button>
+        <button class="nav-btn" data-tab="events">Campus Events</button>
+        <button class="nav-btn" data-tab="materials">Study Material</button>
+        <button class="nav-btn" data-tab="profile">My Profile</button>
+      </nav>
+      <button id="logout-btn" class="btn-logout">Logout</button>
+    </aside>
+
+    <main class="main-content">
+      <!-- COMMUNITY TAB -->
+      <section id="tab-community" class="tab-section">
+        <div class="section-header">
+          <div>
+            <h2>Junior-Senior Community</h2>
+            <p class="muted">Interact and message LNCT students across batches.</p>
+          </div>
+          <select id="year-filter" class="filter-select">
+            <option value="All">All Years</option>
+            <option value="1st Year">1st Year</option>
+            <option value="2nd Year">2nd Year</option>
+            <option value="3rd Year">3rd Year</option>
+            <option value="4th Year">4th Year</option>
+          </select>
+        </div>
+        <div id="students-grid" class="card-grid"></div>
+      </section>
+
+      <!-- EVENTS TAB -->
+      <section id="tab-events" class="tab-section hidden">
+        <div class="section-header">
+          <div>
+            <h2>Upcoming Campus Events</h2>
+            <p class="muted">Hackathons, workshops, and fests happening at LNCT.</p>
+          </div>
+        </div>
+        <div id="events-grid" class="card-grid"></div>
+      </section>
+
+      <!-- STUDY MATERIAL TAB -->
+      <section id="tab-materials" class="tab-section hidden">
+        <div class="section-header">
+          <div>
+            <h2>Study Material & Papers</h2>
+            <p class="muted">Mid-Sem papers, End-Sem PYQs, and class notes.</p>
+          </div>
+          <button id="open-material-modal" class="btn-primary">+ Share Material</button>
+        </div>
+
+        <div class="toolbar">
+          <input type="text" id="material-search" placeholder="Search subject or title (e.g. DSA, DBMS)..." />
+          <div class="filter-pills">
+            <button class="pill active" data-cat="All">All</button>
+            <button class="pill" data-cat="Mid-Sem">Mid-Sem</button>
+            <button class="pill" data-cat="End-Sem">End-Sem</button>
+            <button class="pill" data-cat="Notes">Notes</button>
+          </div>
+        </div>
+        <div id="materials-list" class="materials-list"></div>
+      </section>
+
+      <!-- PROFILE TAB -->
+      <section id="tab-profile" class="tab-section hidden">
+        <div class="profile-card">
+          <div class="profile-header">
+            <div id="profile-avatar" class="avatar-lg">U</div>
+            <div>
+              <h2 id="profile-name">Student Name</h2>
+              <p id="profile-meta" class="muted">2nd Year • CSE</p>
+              <span class="college-pill">LNCT College</span>
+            </div>
+          </div>
+          <div class="stats-row">
+            <div class="stat-box">
+              <div id="stat-events" class="stat-num">0</div>
+              <div class="muted">Events Registered</div>
+            </div>
+            <div class="stat-box">
+              <div id="stat-materials" class="stat-num">0</div>
+              <div class="muted">Materials Shared</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- CHAT DRAWER -->
+  <div id="chat-drawer" class="drawer hidden">
+    <div class="drawer-header">
+      <div>
+        <strong id="chat-peer-name">Student</strong>
+        <div id="chat-peer-meta" class="muted small">3rd Year • CSE</div>
+      </div>
+      <button id="close-chat" class="btn-outline">Close</button>
+    </div>
+    <div id="chat-messages" class="chat-body"></div>
+    <form id="chat-form" class="chat-footer">
+      <input type="text" id="chat-input" placeholder="Write a message..." required />
+      <button type="submit" class="btn-primary">Send</button>
+    </form>
+  </div>
+
+  <!-- SHARE MATERIAL MODAL -->
+  <div id="material-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3>Share Study Material</h3>
+      <form id="material-form">
+        <label>Title</label>
+        <input type="text" id="mat-title" placeholder="e.g. DSA Mid-Sem Paper 2026" required />
+        <div class="row-2">
+          <div>
+            <label>Subject</label>
+            <input type="text" id="mat-subject" placeholder="e.g. DSA" required />
+          </div>
+          <div>
+            <label>Semester</label>
+            <input type="text" id="mat-sem" placeholder="e.g. 3rd Sem" required />
+          </div>
+        </div>
+        <label>Category</label>
+        <select id="mat-cat">
+          <option>Mid-Sem</option>
+          <option>End-Sem</option>
+          <option>Notes</option>
+        </select>
+        <label>Google Drive / Resource Link</label>
+        <input type="url" id="mat-link" placeholder="https://drive.google.com/..." required />
+        <div class="modal-actions">
+          <button type="button" id="close-material-modal" class="btn-outline">Cancel</button>
+          <button type="submit" class="btn-primary">Upload</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
